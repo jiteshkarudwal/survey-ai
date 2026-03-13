@@ -1,0 +1,56 @@
+<section class="survey-form" [formGroup]="form">
+  <header>
+    <h2>Personality Survey</h2>
+    <p>Answer a few questions to understand your personality style.</p>
+  </header>
+
+  <div class="identity-section">
+    <label>
+      Name
+      <input formControlName="respondent_name" />
+    </label>
+    <label>
+      Age (optional)
+      <input type="number" formControlName="age" />
+    </label>
+  </div>
+
+  <ng-container *ngIf="currentQuestion as cq">
+    <div class="question-card">
+      <h3>Question {{ currentIndex + 1 }} of {{ questions.length }}</h3>
+      <p>{{ cq.text }}</p>
+
+      <div
+        class="option"
+        *ngFor="let option of cq.options"
+        (click)="answersArray.at(currentIndex).get('choice')?.setValue(option)"
+        [class.selected]="answersArray.at(currentIndex).get('choice')?.value === option"
+      >
+        {{ option }}
+      </div>
+    </div>
+  </ng-container>
+
+  <footer class="wizard-actions">
+    <button type="button" (click)="prev()" [disabled]="currentIndex === 0">
+      Previous
+    </button>
+    <button
+      type="button"
+      (click)="next()"
+      *ngIf="currentIndex < questions.length - 1"
+    >
+      Next
+    </button>
+    <button
+      type="button"
+      class="primary-button"
+      (click)="submit()
+"
+      *ngIf="currentIndex === questions.length - 1"
+    >
+      Submit Survey
+    </button>
+  </footer>
+</section>
+

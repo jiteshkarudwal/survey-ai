@@ -1,0 +1,31 @@
+<section class="survey-list">
+  <header class="list-header">
+    <h2>Previous Personality Surveys</h2>
+    <a routerLink="/survey/new" class="primary-button">Take New Survey</a>
+  </header>
+
+  <div *ngIf="(surveys$ | async)?.length === 0">
+    No surveys yet. Be the first to take the personality survey!
+  </div>
+
+  <ul>
+    <li *ngFor="let survey of (surveys$ | async)">
+      <div class="survey-item">
+        <div>
+          <div class="pill">{{ survey.personality_type }}</div>
+          <small>{{ survey.created_at | date: 'medium' }}</small>
+        </div>
+        <a [routerLink]="['/survey/result', survey.id]" class="link-button">
+          View Result
+        </a>
+      </div>
+    </li>
+  </ul>
+
+  <footer class="pagination" *ngIf="(total$ | async) as total && (page$ | async) as page && (pageSize$ | async) as pageSize">
+    <button (click)="onPrev(page)" [disabled]="page <= 1">Previous</button>
+    <span>Page {{ page }} of {{ (total / pageSize) | ceil }}</span>
+    <button (click)="onNext(page)" [disabled]="page * pageSize >= total">Next</button>
+  </footer>
+</section>
+

@@ -1,0 +1,24 @@
+<section class="auth-form" [formGroup]="form">
+  <h2>Login</h2>
+
+  <form (ngSubmit)="submit()">
+    <label>
+      Username
+      <input formControlName="username" />
+    </label>
+
+    <label>
+      Password
+      <input type="password" formControlName="password" />
+    </label>
+
+    <div class="error" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <button type="submit" class="primary-button">
+      Sign in
+    </button>
+  </form>
+</section>
+

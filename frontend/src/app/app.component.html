@@ -1,0 +1,21 @@
+<div class="app-shell">
+  <header class="app-header">
+    <h1>{{ title }}</h1>
+    <nav>
+      <a routerLink="/surveys" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Surveys
+      </a>
+      <a routerLink="/survey/new" routerLinkActive="active">
+        Take Personality Survey
+      </a>
+      <a routerLink="/login" routerLinkActive="active" class="right-link">
+        Login
+      </a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+

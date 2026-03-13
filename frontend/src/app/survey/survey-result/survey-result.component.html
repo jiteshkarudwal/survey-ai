@@ -1,0 +1,13 @@
+<section class="survey-result" *ngIf="result$ | async as result">
+  <header>
+    <h2>Your Personality Snapshot</h2>
+    <div class="pill large">{{ result.personality_type }}</div>
+  </header>
+
+  <p class="summary">
+    {{ result.summary }}
+  </p>
+
+  <a routerLink="/surveys" class="link-button">Back to surveys</a>
+</section>
+
